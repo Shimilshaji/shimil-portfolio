@@ -143,3 +143,36 @@ html.dark {
 .dark .logo-ink { filter: var(--pre) grayscale(1) brightness(var(--b, .75)) contrast(var(--c, 6)) invert(1); mix-blend-mode: screen; }
 .logo-clear { filter: brightness(0); }
 .dark .logo-clear { filter: brightness(0) invert(1); }
+
+/* Header. On load the logo and links drop in one after another (--i is each link's place);
+   desktop links grow an underline from the left on hover and keep it on the current page;
+   once the page scrolls the bar gets a soft shadow. */
+.site-header { transition: box-shadow .3s ease, background-color .3s ease; }
+.site-header.scrolled { box-shadow: 0 8px 30px -18px rgb(0 0 0 / .35); }
+.site-header > div > a:first-child, .nav-link, .nav-in, #menu-btn { animation: nav-drop .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 70ms + 120ms); }
+.site-header > div > a:first-child { --i: -1; }
+@keyframes nav-drop { from { opacity: 0; transform: translateY(-14px); } }
+.nav-link { position: relative; padding-block: 4px; }
+.nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.nav-link:hover::after, .nav-link:focus-visible::after, .nav-link[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+
+/* Phone menu: the panel opens by growing its height (grid 0fr → 1fr), the links slide in one by
+   one, and the three-line button turns into an X. */
+.mobile-nav { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.8,.2,1); }
+.mobile-nav.open { grid-template-rows: 1fr; }
+.mobile-nav-inner { overflow: hidden; }
+.m-link { opacity: 0; transform: translateX(-18px); transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+.mobile-nav.open .m-link { opacity: 1; transform: none; transition-delay: calc(var(--i) * 55ms + 80ms); }
+.burger { position: relative; display: block; width: 18px; height: 14px; }
+.burger span { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .2s ease, top .35s cubic-bezier(.2,.8,.2,1); }
+.burger span:nth-child(1) { top: 0; }
+.burger span:nth-child(2) { top: 6px; }
+.burger span:nth-child(3) { top: 12px; }
+#menu-btn[aria-expanded="true"] .burger span:nth-child(1) { top: 6px; transform: rotate(45deg); }
+#menu-btn[aria-expanded="true"] .burger span:nth-child(2) { opacity: 0; transform: scaleX(.2); }
+#menu-btn[aria-expanded="true"] .burger span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header > div > a:first-child, .nav-link, .nav-in, #menu-btn { animation: none; }
+  .mobile-nav, .m-link, .burger span, .nav-link::after { transition: none; }
+}

@@ -64,7 +64,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     </script>
   </head>
   <body class="min-h-screen">
-    <header class="sticky top-0 z-40 bg-background/85 backdrop-blur-md">
+    <header id="site-header" class="site-header sticky top-0 z-40 bg-background/85 backdrop-blur-md">
       <div class="wrap flex h-[76px] items-center justify-between gap-6">
         <a href={page()} class="flex items-center gap-2.5 text-[17px] font-bold tracking-tight text-foreground no-underline">
           <span aria-hidden="true" class="grid h-7 w-7 place-items-center rounded-full bg-primary text-[13px] font-extrabold text-primary-foreground">S</span>
@@ -72,22 +72,24 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
           <svg viewBox="0 0 24 24" class="-ml-1 h-[18px] w-[18px] shrink-0" role="img" aria-label="Verified"><path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91C2.63 9.33 1.75 10.57 1.75 12s.88 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34Z"/><path fill="#fff" d="m10.54 16.2-3.74-3.74 1.41-1.41 2.33 2.33 5.13-5.13 1.41 1.42-6.54 6.53Z"/></svg>
         </a>
         <nav aria-label="Main" class="hidden items-center gap-8 text-[14px] font-semibold lg:flex">
-          {nav.map((n) => (
-            <a href={n.href} class="text-foreground no-underline transition-opacity hover:opacity-60" aria-current={path === n.href || (n.label === "Blog" && path.startsWith(page("blog/"))) ? "page" : undefined}>{n.label}</a>
+          {nav.map((n, i) => (
+            <a href={n.href} class="nav-link text-foreground no-underline" style={`--i:${i}`} aria-current={path === n.href || (n.label === "Blog" && path.startsWith(page("blog/"))) ? "page" : undefined}>{n.label}</a>
           ))}
-          <a href={page("Shimil-Shaji-CV.pdf")} download class="inline-flex items-center gap-2 rounded-control bg-primary px-5 py-2.5 text-[13px] font-semibold text-primary-foreground no-underline transition-transform hover:-translate-y-0.5">
+          <a href={page("Shimil-Shaji-CV.pdf")} download style={`--i:${nav.length}`} class="nav-in inline-flex items-center gap-2 rounded-control bg-primary px-5 py-2.5 text-[13px] font-semibold text-primary-foreground no-underline transition-transform hover:-translate-y-0.5">
             <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>
             Download CV
           </a>
         </nav>
         <button id="menu-btn" type="button" class="grid h-10 w-10 place-items-center rounded-control border border-border lg:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
-          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
       </div>
-      <nav id="mobile-nav" aria-label="Mobile" class="hidden border-t border-border bg-background lg:hidden">
-        <div class="wrap flex flex-col gap-1 py-4 text-[17px] font-semibold">
-          {nav.map((n) => <a href={n.href} class="py-2 text-foreground no-underline">{n.label}</a>)}
-          <a href={page("Shimil-Shaji-CV.pdf")} download class="mt-2 inline-flex w-fit items-center rounded-control bg-primary px-5 py-2.5 text-[15px] text-primary-foreground no-underline">Download CV</a>
+      <nav id="mobile-nav" aria-label="Mobile" class="mobile-nav bg-background lg:hidden">
+        <div class="mobile-nav-inner">
+        <div class="wrap flex flex-col gap-1 border-t border-border py-4 text-[17px] font-semibold">
+          {nav.map((n, i) => <a href={n.href} class="m-link py-2 text-foreground no-underline" style={`--i:${i}`}>{n.label}</a>)}
+          <a href={page("Shimil-Shaji-CV.pdf")} download style={`--i:${nav.length}`} class="m-link mt-2 inline-flex w-fit items-center rounded-control bg-primary px-5 py-2.5 text-[15px] text-primary-foreground no-underline">Download CV</a>
+        </div>
         </div>
       </nav>
     </header>
@@ -178,13 +180,24 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
         try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
       });
 
-      const btn = document.getElementById("menu-btn");
-      const menu = document.getElementById("mobile-nav");
-      btn?.addEventListener("click", () => {
-        const open = btn.getAttribute("aria-expanded") === "true";
-        btn.setAttribute("aria-expanded", String(!open));
-        menu?.classList.toggle("hidden", open);
-      });
+      const btn = document.getElementById("menu-btn")!;
+      const menu = document.getElementById("mobile-nav")!;
+      const setMenu = (open: boolean) => {
+        btn.setAttribute("aria-expanded", String(open));
+        btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        menu.classList.toggle("open", open);
+        menu.inert = !open;
+      };
+      setMenu(false);
+      btn.addEventListener("click", () => setMenu(btn.getAttribute("aria-expanded") !== "true"));
+      menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+      addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+
+      // Header: a soft shadow once the page has scrolled.
+      const header = document.getElementById("site-header")!;
+      const onScroll = () => header.classList.toggle("scrolled", scrollY > 8);
+      addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
       import "../scripts/motion";
     </script>
   </body>

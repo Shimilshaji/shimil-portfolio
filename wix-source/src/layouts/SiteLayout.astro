@@ -2,6 +2,10 @@
 // Site chrome. Keep the <slot name="seo-tags" /> and the global.css import (blog item pages
 // render their SEO tags there). Main pages pass no title/description: Wix serves the ones the
 // owner sets in the dashboard.
+//
+// This Wix-hosted copy is kept out of search results (noindex, follow on every page): the main site
+// is the GitHub Pages version, https://shimilshaji.github.io/shimil-portfolio/, and one copy in
+// search keeps the two from competing.
 import "../styles/global.css";
 
 interface Props {
@@ -27,6 +31,7 @@ const path = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#ffffff" />
+    <meta name="robots" content="noindex, follow" />
     {title && <title>{title}</title>}
     {description && <meta name="description" content={description} />}
     <slot name="head" />

@@ -125,7 +125,7 @@ html.dark {
 
 /* Company logo strip: an endless left-scrolling row. The track holds the list twice, so moving it
    by half its width loops without a jump. Pauses on hover or keyboard focus. */
-.logo-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.logo-marquee { overflow: hidden; background-color: var(--color-background); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .logo-track { display: flex; width: max-content; gap: 12px; padding-right: 12px; animation: logo-scroll 28s linear infinite; }
 .logo-marquee:hover .logo-track, .logo-marquee:focus-within .logo-track { animation-play-state: paused; }
 @keyframes logo-scroll { to { transform: translateX(-50%); } }
@@ -133,3 +133,13 @@ html.dark {
   .logo-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .logo-track { animation: none; }
 }
+
+/* One colour for every company logo: black on the light theme, white on the dark one.
+   .logo-ink: logos on a solid background. Grey, then pushed to pure black/white, and blended so
+   the white background drops out (multiply) or, inverted on dark, the black does (screen).
+   --pre runs first (dotcom is white on black, so it is inverted to start); --b/--c tune the cut.
+   .logo-clear: logos already on a transparent background become a plain silhouette. */
+.logo-ink { --pre: opacity(1); filter: var(--pre) grayscale(1) brightness(var(--b, .75)) contrast(var(--c, 6)); mix-blend-mode: multiply; }
+.dark .logo-ink { filter: var(--pre) grayscale(1) brightness(var(--b, .75)) contrast(var(--c, 6)) invert(1); mix-blend-mode: screen; }
+.logo-clear { filter: brightness(0); }
+.dark .logo-clear { filter: brightness(0) invert(1); }

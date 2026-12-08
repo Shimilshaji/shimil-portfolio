@@ -11,11 +11,13 @@ import { page } from "../links";
 const logos = [
   { src: "https://touchworldtech.com/images/logo-footer.png", alt: "Touchworld Technology", href: "#job-touchworld" },
   { src: media.logoIndianish, alt: "Indianish Overseas", href: "#job-indianish" },
-  { src: media.logoDotcom, alt: "Dotcom Digital Marketing Agency", href: "#job-dotcom", dark: true },
+  { src: media.logoDotcom, alt: "Dotcom Digital Marketing Agency", href: "#job-dotcom", ink: "--pre:invert(1)" },
   { src: media.logoImmied, alt: "ImmiEd Global Study Consultants", href: "#job-immilaw" },
   { src: media.logoPfs, alt: "PFS Loan Hub", href: "#job-pfs" },
-  { src: media.logoInterio, alt: "Interio Interiors", href: "#job-interio" },
-  { src: "https://dotinacademy.com/wp-content/uploads/2024/11/Dotin-Digital-Academy-Logo-1024x316.png", alt: "Dotin Digital Academy", href: "#certificate", dark: true },
+  { src: media.logoInterio, alt: "Interio Interiors", href: "#job-interio", ink: "--b:.6;--c:20" },
+  { src: "https://dotinacademy.com/wp-content/uploads/2024/11/Dotin-Digital-Academy-Logo-1024x316.png", alt: "Dotin Digital Academy", href: "#certificate", clear: true },
+  { src: "https://drshamithasayurveda.in/wp-content/themes/dr-shamithas-ayurvedha/assets/img/logo/logo.jpeg", alt: "Dr. Shamitha’s Ayurveda", ink: "--b:.7;--c:20", crop: true },
+  { src: "https://sanitaronline.com/wp-content/uploads/2023/03/logo-1-1536x768.png", alt: "Sanitar Online", clear: true },
 ];
 
 const jobs = [
@@ -142,11 +144,11 @@ const personLd = JSON.stringify({
   <section aria-label="Companies I've worked with" class="wrap">
     <div class="logo-marquee reveal border-y border-border py-6">
       <div class="logo-track">
-        {[0, 1].map((copy) => logos.map((l) => (
-          <a href={l.href} aria-hidden={copy ? "true" : undefined} tabindex={copy ? -1 : undefined} class={`grid h-[72px] min-w-[140px] shrink-0 place-items-center rounded-md px-4 transition-colors hover:bg-secondary ${l.dark ? "bg-[hsl(220_10%_8%)] hover:bg-[hsl(220_10%_8%)]" : "dark:bg-white dark:hover:bg-white"}`}>
-            <img src={l.src} alt={copy ? "" : l.alt} class={`max-h-11 max-w-[130px] object-contain transition ${l.dark ? "" : "grayscale hover:grayscale-0"}`} />
-          </a>
-        )))}
+        {[0, 1].map((copy) => logos.map((l) => { const Tile = l.href ? "a" : "div"; return (
+          <Tile href={l.href} aria-hidden={copy ? "true" : undefined} tabindex={copy && l.href ? -1 : undefined} class="grid h-[72px] min-w-[140px] shrink-0 place-items-center rounded-md px-4 transition-colors hover:bg-secondary">
+            <img src={l.src} alt={copy ? "" : l.alt} class={`${l.crop ? "h-[34px] w-[160px] object-cover" : "max-h-11 max-w-[130px] object-contain"} ${l.clear ? "logo-clear" : "logo-ink"}`} style={l.ink} />
+          </Tile>
+        ); }))}
       </div>
     </div>
   </section>

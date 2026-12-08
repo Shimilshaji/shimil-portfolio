@@ -6,6 +6,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import PostTile from "../components/site/PostTile";
 import { buildCategories, buildPosts, coversFirst } from "../wix/blog/build-data";
 import media from "../data/media.json";
+import reelData from "../data/reels.json";
 import { imgSrc, imgSrcSet } from "../wix/media";
 import { categoryHref, page } from "../links";
 
@@ -43,13 +44,14 @@ const features = [
 const skills = ["SEO", "SEM & PPC", "Paid Campaigns", "Social Media Marketing", "Email Marketing", "A/B Testing", "Budget Management", "Lead Generation", "Video Shooting", "Video Editing", "Reels Production", "Poster Design", "Website Design & Development"];
 const tools = ["Google Ads", "Meta Ads Manager", "Snapchat Ads", "Google Business Profile", "Google Analytics", "Google Search Console", "Facebook Business Manager", "Premiere Pro", "CapCut", "Canva", "AI Tools"];
 
-const reels = [
-  { img: media.reel1, href: "https://www.instagram.com/http.shimil/reel/De9NVTpOJ2B/", label: "Instagram Reel 1" },
-  { img: media.reel2, href: "https://www.instagram.com/http.shimil/reel/DdYyNXgKO7B/", label: "Instagram Reel 2" },
-  { img: media.reel3, href: "https://www.instagram.com/http.shimil/reel/DdT0XqCKHN4/", label: "Instagram Reel 3" },
-  { img: media.reel4, href: "https://www.instagram.com/http.shimil/reel/DcqbjtPqa-3/", label: "Instagram Reel 4" },
-  { img: media.reel5, href: "https://www.instagram.com/http.shimil/reel/DbicAqzqLcC/", label: "Instagram Reel 5" },
-];
+// Reels: src/data/reels.json, refreshed from Instagram by scripts/instagram-sync.mjs before each
+// build. A reel with a downloaded video autoplays muted; one without opens Instagram's player.
+const reels = (reelData as { id: string; code: string; permalink: string; poster: string; video: string | null }[]).map((r, i) => ({
+  ...r,
+  label: `Instagram reel ${i + 1}`,
+  posterUrl: r.poster.startsWith("https://static.wixstatic.com") ? imgSrc(r.poster, 540, 960) : r.poster.startsWith("http") ? r.poster : page(r.poster),
+  videoUrl: r.video ? page(r.video) : null,
+}));
 // The blog strip is static HTML from the build: posts with a cover lead, six cards.
 const [blogPosts, blogCategories] = await Promise.all([buildPosts().then(coversFirst), buildCategories()]);
 const homePosts = blogPosts.slice(0, 6);
@@ -256,9 +258,18 @@ const personLd = JSON.stringify({
       <a href="https://www.instagram.com/http.shimil/" target="_blank" rel="noopener noreferrer" class="reveal inline-flex w-fit items-center gap-2 rounded-control border border-border px-6 py-3 text-[15px] font-semibold text-foreground no-underline hover:bg-secondary">Follow on Instagram <span aria-hidden="true">↗</span></a>
     </div>
     <div class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-      {reels.map((r, i) => (
-        <a href={r.href} target="_blank" rel="noopener noreferrer" data-reel={r.href.match(/\/reel\/([^/]+)/)?.[1]} aria-label={`Play ${r.label}`} data-lag={i} class={`reveal zoom-in group relative block overflow-hidden rounded-lg bg-secondary ${i % 2 ? "lg:mt-10" : ""}`} style={`--d:${i * 90}ms`}>
-          <img src={imgSrc(r.img, 540, 960)} width="540" height="960" loading="lazy" alt={`${r.label} thumbnail`} class="aspect-[9/16] w-full object-cover group-hover:scale-[1.05]" />
+      {reels.map((r, i) => r.videoUrl ? (
+        <div data-lag={i} class={`reel-card reveal group relative overflow-hidden rounded-lg bg-secondary ${i % 2 ? "lg:mt-10" : ""}`} style={`--d:${i * 90}ms`}>
+          <video src={r.videoUrl} poster={r.posterUrl} muted loop playsinline preload="none" aria-label={r.label} class="aspect-[9/16] w-full cursor-pointer object-cover"></video>
+          <button type="button" data-mute aria-pressed="false" aria-label="Turn sound on" class="absolute bottom-3 right-3 grid h-11 w-11 place-items-center rounded-full bg-background/90 text-foreground shadow-lg transition-transform hover:scale-110">
+            <svg data-off viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+            <svg data-on viewBox="0 0 24 24" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+          </button>
+          <a href={r.permalink} target="_blank" rel="noopener noreferrer" aria-label={`Open ${r.label} on Instagram`} class="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-background/90 text-[15px] text-foreground no-underline opacity-0 shadow transition-opacity group-hover:opacity-100 focus:opacity-100">↗</a>
+        </div>
+      ) : (
+        <a href={r.permalink} target="_blank" rel="noopener noreferrer" data-reel={r.code} aria-label={`Play ${r.label}`} data-lag={i} class={`reveal zoom-in group relative block overflow-hidden rounded-lg bg-secondary ${i % 2 ? "lg:mt-10" : ""}`} style={`--d:${i * 90}ms`}>
+          <img src={r.posterUrl} width="540" height="960" loading="lazy" alt={`${r.label} thumbnail`} class="aspect-[9/16] w-full object-cover group-hover:scale-[1.05]" />
           <span class="absolute inset-0 grid place-items-center bg-black/0 transition-colors group-hover:bg-black/20" aria-hidden="true">
             <span class="grid h-14 w-14 place-items-center rounded-full bg-background/90 shadow-lg transition-transform group-hover:scale-110">
               <svg viewBox="0 0 24 24" class="ml-1 h-6 w-6" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
@@ -296,6 +307,39 @@ const personLd = JSON.stringify({
     player?.addEventListener("click", (e) => { if (e.target === player) close(); });
     // Stop the video when the player closes (Esc, button or backdrop).
     player?.addEventListener("close", () => { if (frame) frame.src = "about:blank"; });
+  </script>
+  <script>
+    // Reels with a video: play muted while at least 60% on screen, pause when scrolled away.
+    // One reel has sound at a time. Reduced motion: no autoplay, a tap plays.
+    const cards = [...document.querySelectorAll<HTMLElement>(".reel-card")];
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const setSound = (card: HTMLElement, on: boolean) => {
+      const v = card.querySelector("video")!;
+      const b = card.querySelector<HTMLButtonElement>("[data-mute]")!;
+      v.muted = !on;
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
+      b.querySelector("[data-on]")!.classList.toggle("hidden", !on);
+      b.querySelector("[data-off]")!.classList.toggle("hidden", on);
+    };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = (e.target as HTMLElement).querySelector("video")!;
+        if (e.isIntersecting && !calm) v.play().catch(() => {});
+        else if (!e.isIntersecting) v.pause();
+      }
+    }, { threshold: 0.6 });
+    for (const card of cards) {
+      io.observe(card);
+      const v = card.querySelector("video")!;
+      v.addEventListener("click", () => (v.paused ? v.play().catch(() => {}) : v.pause()));
+      card.querySelector("[data-mute]")!.addEventListener("click", () => {
+        const on = v.muted;
+        if (on) cards.forEach((c) => c !== card && setSound(c, false));
+        setSound(card, on);
+        if (on && v.paused) v.play().catch(() => {});
+      });
+    }
   </script>
 
   <!-- Education & certificate -->

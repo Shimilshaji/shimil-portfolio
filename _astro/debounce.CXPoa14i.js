@@ -1,0 +1,1 @@
+function e(e,t=0,n){let r,i=!1,a,o=(...o)=>{a=o,n?.leading&&r===void 0?(i=!1,e(...o)):i=!0,clearTimeout(r),r=setTimeout(()=>{r=void 0,i&&(i=!1,e(...a))},t)};return o.cancel=()=>{clearTimeout(r),r=void 0,i=!1},o}export{e as t};

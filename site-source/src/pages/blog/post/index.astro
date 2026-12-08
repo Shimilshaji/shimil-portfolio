@@ -1,0 +1,10 @@
+---
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import PostPage from "../../../components/blog/PostPage";
+---
+
+<SiteLayout title="Article | Shimil Shaji" description="An article by Shimil Shaji on SEO, digital marketing, Instagram and AI tools.">
+  <section class="wrap">
+    <PostPage client:only="react" />
+  </section>
+</SiteLayout>

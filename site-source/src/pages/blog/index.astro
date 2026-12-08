@@ -1,0 +1,10 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import BlogPage from "../../components/blog/BlogPage";
+---
+
+<SiteLayout title="Blog | Shimil Shaji" description="Practical notes on SEO, digital marketing, Instagram, AI tools and technology.">
+  <section class="wrap">
+    <BlogPage client:only="react" />
+  </section>
+</SiteLayout>

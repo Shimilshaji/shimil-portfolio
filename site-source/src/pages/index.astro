@@ -72,7 +72,19 @@ const personLd = JSON.stringify({
       description: "Freelance digital marketer in Changanassery, Kerala, offering SEO, social media marketing, Meta Ads, Google Ads and content creation.",
       address: { "@type": "PostalAddress", addressLocality: "Changanassery", addressRegion: "Kerala", addressCountry: "IN" },
       knowsAbout: ["Search Engine Optimization", "Social Media Marketing", "Meta Ads", "Google Ads", "Google Business Profile", "Lead Generation", "Video Editing", "Instagram Reels", "Content Creation"],
-      hasCredential: { "@type": "EducationalOccupationalCredential", name: "Advanced Diploma in Digital Marketing" },
+      hasCredential: [
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "Advanced Diploma in Digital Marketing",
+          credentialCategory: "diploma",
+          recognizedBy: { "@type": "EducationalOrganization", name: "Dotin Digital Marketing Academy", address: { "@type": "PostalAddress", addressLocality: "Kochi", addressRegion: "Kerala", addressCountry: "IN" } },
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "Draftsman Civil",
+          recognizedBy: { "@type": "EducationalOrganization", name: "St. Mary's Private ITI", address: { "@type": "PostalAddress", addressLocality: "Manarcad", addressRegion: "Kerala", addressCountry: "IN" } },
+        },
+      ],
       sameAs: ["https://www.linkedin.com/in/shimil-shaji-57026b2a0", "https://www.instagram.com/http.shimil/"],
     },
     {
@@ -82,6 +94,15 @@ const personLd = JSON.stringify({
       url: siteUrl,
       inLanguage: "en",
       publisher: { "@id": `${siteUrl}#person` },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${siteUrl}#webpage`,
+      url: siteUrl,
+      name: "Freelance Digital Marketer in Changanassery | Shimil Shaji",
+      isPartOf: { "@id": `${siteUrl}#website` },
+      about: { "@id": `${siteUrl}#person` },
+      inLanguage: "en",
     },
   ],
 });

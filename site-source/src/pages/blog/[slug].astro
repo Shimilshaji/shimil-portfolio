@@ -24,7 +24,17 @@ const label = (ids: string[]) => allCategories.find((c) => ids.includes(c.id))?.
 
 const url = new URL(postHref(post.slug), Astro.site).href;
 const title = `${post.seoTitle || post.title} | Shimil Shaji`;
-const person = { "@type": "Person", name: "Shimil Shaji", url: new URL(page("about/"), Astro.site).href };
+const personId = `${new URL(page(), Astro.site).href}#person`;
+const person = { "@type": "Person", "@id": personId, name: "Shimil Shaji", url: new URL(page("about/"), Astro.site).href };
+// Search shows about 155 characters; the Wix SEO description falls back to 500 of the body.
+const description = shorten(post.seoDescription, 155);
+function shorten(text: string, max: number): string {
+  const t = text.replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  const sentence = cut.lastIndexOf(". ");
+  return sentence > max * 0.6 ? cut.slice(0, sentence + 1) : `${cut.slice(0, cut.lastIndexOf(" "))}…`;
+}
 const ld = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
@@ -32,14 +42,14 @@ const ld = JSON.stringify({
       "@type": "BlogPosting",
       "@id": `${url}#article`,
       headline: post.title,
-      description: post.seoDescription,
+      description,
       url,
       mainEntityOfPage: url,
       ...(post.coverUrl ? { image: post.coverUrl } : {}),
       ...(post.dateISO ? { datePublished: post.dateISO } : {}),
       ...(post.updatedISO || post.dateISO ? { dateModified: post.updatedISO || post.dateISO } : {}),
       author: person,
-      publisher: person,
+      publisher: { "@id": personId },
       ...(categories.length ? { articleSection: categories.map((c) => c.label) } : {}),
       ...(tags.length ? { keywords: tags.map((t) => t.label).join(", ") } : {}),
       inLanguage: "en",
@@ -56,7 +66,7 @@ const ld = JSON.stringify({
 });
 ---
 
-<SiteLayout title={title} description={post.seoDescription} image={post.coverUrl || undefined} ogType="article">
+<SiteLayout title={title} description={description} image={post.coverUrl || undefined} ogType="article">
   <Fragment slot="head">
     {post.dateISO && <meta property="article:published_time" content={post.dateISO} />}
     {(post.updatedISO || post.dateISO) && <meta property="article:modified_time" content={post.updatedISO || post.dateISO} />}

@@ -1,0 +1,29 @@
+---
+// Blog index — data fetched SERVER-SIDE (SEO) and handed to the island as DTO props.
+import SiteLayout from "../layouts/SiteLayout.astro";
+import ShimilFeed from "../components/blog/ShimilFeed";
+import { fetchPosts } from "../wix/blog/posts";
+import { fetchBlogCategories, fetchBlogTags } from "../wix/blog/taxonomy";
+import type { BlogCategory, BlogTag, PostPage } from "../wix/blog/types";
+
+let page: PostPage | undefined;
+let categories: BlogCategory[] = [];
+let tags: BlogTag[] = [];
+let failed = false;
+try {
+  [page, categories, tags] = await Promise.all([fetchPosts(), fetchBlogCategories(), fetchBlogTags()]);
+} catch {
+  failed = true;
+}
+---
+
+<SiteLayout>
+  <section class="wrap pt-14 pb-6 text-center md:pt-20">
+    <p class="eyebrow">The blog · SEO, ads, Instagram and AI tools</p>
+    <h1 class="mx-auto mt-4 max-w-3xl text-[44px] font-extrabold md:text-[64px]">Ideas, insights &amp; digital growth</h1>
+    <p class="mx-auto mt-5 max-w-xl text-[18px] text-muted-foreground">Read practical notes on SEO, digital marketing, Instagram, AI tools and technology, from campaigns I run every week.</p>
+  </section>
+  <section class="wrap mt-8">
+    <ShimilFeed client:load initialPage={failed ? undefined : page} initialCategories={categories} initialTags={tags} />
+  </section>
+</SiteLayout>

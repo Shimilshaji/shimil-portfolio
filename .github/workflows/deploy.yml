@@ -1,0 +1,57 @@
+# Builds the site from site-source/ and publishes it to GitHub Pages.
+# Before each build it pulls the newest reels from Instagram (scripts/instagram-sync.mjs), and the
+# build reads the blog from Wix, so a new reel or a new blog post reaches the site at the next run.
+#
+# Runs: on every push to main, every 3 hours, and by hand (Actions → Deploy site → Run workflow).
+# Needs: Settings → Pages → Source = "GitHub Actions"; secret INSTAGRAM_TOKEN (optional: without
+# it the reels already in site-source/src/data/reels.json stay).
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site-source
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site-source/package-lock.json
+      - run: npm ci
+      - name: Pull the newest Instagram reels
+        run: node scripts/instagram-sync.mjs
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      - run: npx astro build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site-source/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

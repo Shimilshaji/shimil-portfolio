@@ -9,8 +9,12 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  /** "article" on post pages. */
+  ogType?: string;
+  /** Keep this page out of search results (redirect stubs). */
+  noindex?: boolean;
 }
-const { title, description, image = "https://static.wixstatic.com/media/dd3ef6_377720f7c316419daa4277866d9ae5a2~mv2.jpg" } = Astro.props;
+const { title, description, ogType = "website", noindex = false, image = "https://static.wixstatic.com/media/dd3ef6_377720f7c316419daa4277866d9ae5a2~mv2.jpg" } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const nav = [
   { href: page("about/"), label: "About" },
@@ -33,12 +37,17 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta property="og:type" content="website" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Shimil Shaji" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
     <slot name="head" />
     <script is:inline>document.documentElement.classList.remove("no-js");</script>
   </head>

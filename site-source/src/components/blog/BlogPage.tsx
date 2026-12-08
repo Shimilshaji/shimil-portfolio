@@ -1,5 +1,6 @@
-// The blog page on GitHub Pages: reads ?category= or ?tag= from the address, resolves it on Wix,
-// and mounts the feed filtered to it. An unknown slug shows a not-found message.
+// The filtered blog list on GitHub Pages: reads ?category= or ?tag= from the address, resolves it
+// on Wix, and mounts the feed filtered to it. An unknown slug shows a not-found message. Without a
+// filter it renders nothing: the full list is static HTML in pages/blog/index.astro.
 import { useEffect, useState } from "react";
 import ShimilFeed from "./ShimilFeed";
 import { fetchCategoryBySlug, fetchTagBySlug } from "../../wix/blog/taxonomy";
@@ -25,6 +26,7 @@ export default function BlogPage() {
     } else if (tag) {
       fetchTagBySlug(tag).then((t) => setState(t ? { kind: "tag", tag: t } : { kind: "missing" })).catch(() => setState({ kind: "error" }));
     } else setState({ kind: "all" });
+    if (cat || tag) document.documentElement.classList.add("blog-filtered");
   }, []);
 
   useEffect(() => {
@@ -40,6 +42,7 @@ export default function BlogPage() {
     </header>
   );
 
+  if (state.kind === "all") return null;
   if (state.kind === "loading") return header("The blog · SEO, ads, Instagram and AI tools", "Ideas, insights & digital growth");
   if (state.kind === "missing")
     return (
@@ -69,10 +72,5 @@ export default function BlogPage() {
         <ShimilFeed key={state.tag.id} initialTagId={state.tag.id} emptyMessage="No posts with this tag yet." />
       </>
     );
-  return (
-    <>
-      {header("The blog · SEO, ads, Instagram and AI tools", "Ideas, insights & digital growth", "Read practical notes on SEO, digital marketing, Instagram, AI tools and technology, from campaigns I run every week.")}
-      <ShimilFeed />
-    </>
-  );
+  return null;
 }

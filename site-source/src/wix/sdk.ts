@@ -21,9 +21,14 @@ import { WIX_CLIENT_ID } from "./config";
 
 const STORAGE_KEY = `wix-session-${WIX_CLIENT_ID ?? "ambient"}`;
 
+// Tokens are kept in memory as well: at build time (Node, no window) the static site's pages read
+// posts from Wix, and without this the freshly minted visitor token would be dropped and the next
+// call sent unauthenticated (403).
 function browserTokenStorage(): TokenStorage {
+  let memory: Tokens | null = null;
   return {
     getTokens(): Tokens {
+      if (memory) return memory;
       if (typeof window !== "undefined") {
         try {
           const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -35,6 +40,7 @@ function browserTokenStorage(): TokenStorage {
       return EMPTY_TOKENS;
     },
     setTokens(tokens: Tokens): void {
+      memory = tokens;
       if (typeof window === "undefined") return;
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(tokens));

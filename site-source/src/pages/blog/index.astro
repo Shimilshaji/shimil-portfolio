@@ -1,10 +1,62 @@
 ---
+// The blog: every post as static HTML, built from Wix at build time (heading, category links, cards
+// linking to each post's own page). ?category= or ?tag= hides it and mounts the live filtered list.
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import BlogPage from "../../components/blog/BlogPage";
+import PostTile from "../../components/site/PostTile";
+import { buildCategories, buildPosts, coversFirst } from "../../wix/blog/build-data";
+import { categoryHref, page, postHref } from "../../links";
+
+const [posts, categories] = await Promise.all([buildPosts().then(coversFirst), buildCategories()]);
+const withPosts = categories.filter((c) => c.postCount > 0);
+const label = (ids: string[]) => categories.find((c) => ids.includes(c.id))?.label;
+const blogUrl = new URL(page("blog/"), Astro.site).href;
+const ld = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": `${blogUrl}#blog`,
+  name: "Shimil Shaji's blog",
+  description: "Practical notes on SEO, digital marketing, Instagram, AI tools and technology.",
+  url: blogUrl,
+  author: { "@type": "Person", name: "Shimil Shaji", url: new URL(page("about/"), Astro.site).href },
+  blogPost: posts.map((p) => ({
+    "@type": "BlogPosting",
+    headline: p.title,
+    url: new URL(postHref(p.slug), Astro.site).href,
+    ...(p.dateISO ? { datePublished: p.dateISO } : {}),
+    ...(p.coverUrl ? { image: p.coverUrl } : {}),
+  })),
+});
 ---
 
-<SiteLayout title="Blog | Shimil Shaji" description="Practical notes on SEO, digital marketing, Instagram, AI tools and technology.">
+<SiteLayout title="Blog: SEO, Digital Marketing & AI Tools | Shimil Shaji" description="Practical notes on SEO, digital marketing, Meta and Google Ads, Instagram, AI tools and technology from Shimil Shaji, a freelance digital marketer in Kerala.">
+  <Fragment slot="head">
+    <script is:inline>if (/[?&](category|tag)=/.test(location.search)) document.documentElement.classList.add("blog-filtered");</script>
+    <style is:inline>.blog-filtered #blog-all { display: none; }</style>
+    <script type="application/ld+json" set:html={ld} />
+  </Fragment>
   <section class="wrap">
+    <div id="blog-all">
+      <header class="pt-14 pb-10 text-center md:pt-20">
+        <p class="eyebrow">The blog · SEO, ads, Instagram and AI tools</p>
+        <h1 class="mx-auto mt-4 max-w-3xl text-[44px] font-extrabold md:text-[64px]">Ideas, insights &amp; digital growth</h1>
+        <p class="mx-auto mt-5 max-w-xl text-[18px] text-muted-foreground">Read practical notes on SEO, digital marketing, Instagram, AI tools and technology, from campaigns I run every week.</p>
+      </header>
+      {withPosts.length > 1 && (
+        <nav aria-label="Blog categories" class="mb-12 flex flex-wrap justify-center gap-2">
+          <a href={page("blog/")} aria-current="page" class="rounded-control bg-primary px-4 py-2 text-[14px] font-semibold text-primary-foreground no-underline">All</a>
+          {withPosts.map((c) => <a href={categoryHref(c.slug)} class="rounded-control bg-secondary px-4 py-2 text-[14px] font-semibold text-foreground no-underline hover:bg-border">{c.label}</a>)}
+        </nav>
+      )}
+      <div class="grid gap-x-8 gap-y-14 md:grid-cols-2">
+        {posts.slice(0, 2).map((p, i) => <PostTile post={p} category={label(p.categoryIds)} size="lg" delay={i * 120} lag={i} />)}
+      </div>
+      {posts.length > 2 && (
+        <div class="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.slice(2).map((p, i) => <PostTile post={p} category={label(p.categoryIds)} delay={(i % 3) * 100} lag={i % 3} />)}
+        </div>
+      )}
+    </div>
     <BlogPage client:only="react" />
   </section>
 </SiteLayout>

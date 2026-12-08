@@ -90,3 +90,9 @@
 .post-body h3 { font-size: 24px; }
 .post-body blockquote { border-left: 3px solid var(--color-foreground); padding-left: 1em; margin: 1.5em 0; font-size: 21px; font-weight: 600; }
 .post-body a { color: var(--color-foreground); text-decoration: underline; text-underline-offset: 3px; }
+.post-body :is(img) { width: 100%; height: auto; border-radius: var(--radius-lg, 16px); margin: 1.5em 0; }
+.post-body figure { margin: 1.5em 0; }
+.post-body figcaption { font-size: 14px; color: var(--color-muted-foreground); text-align: center; margin-top: -0.8em; }
+.post-body table { width: 100%; border-collapse: collapse; margin: 1.5em 0; font-size: 16px; }
+.post-body :is(th, td) { border: 1px solid var(--color-border); padding: 0.6em 0.8em; text-align: left; }
+.post-body pre { overflow-x: auto; background: var(--color-secondary); padding: 1em; border-radius: 12px; font-size: 15px; }

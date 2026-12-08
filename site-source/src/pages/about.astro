@@ -3,10 +3,27 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import media from "../data/media.json";
 import { imgSrc, imgSrcSet } from "../wix/media";
 import { page } from "../links";
+const home = new URL(page(), Astro.site).href;
+const profileLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: new URL(page("about/"), Astro.site).href,
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${home}#person`,
+    name: "Shimil Shaji",
+    url: home,
+    image: imgSrc(media.about, 800, 1000),
+    jobTitle: "Freelance Digital Marketer and Video Editor",
+    address: { "@type": "PostalAddress", addressLocality: "Changanassery", addressRegion: "Kerala", addressCountry: "IN" },
+    sameAs: ["https://www.linkedin.com/in/shimil-shaji-57026b2a0", "https://www.instagram.com/http.shimil/"],
+  },
+});
 const tags = ["SEO & paid ads", "Video & Reels", "Social media", "Poster design", "AI Tools", "Website Developer", "Website Designer"];
 ---
 
-<SiteLayout title="About | Shimil Shaji" description="Learn more about Shimil Shaji, a digital marketer and video editor based in Kerala, India." image={imgSrc(media.about, 1200, 630)}>
+<SiteLayout title="About Shimil Shaji | Freelance Digital Marketer in Kerala" description="Shimil Shaji is a freelance digital marketer and video editor in Changanassery, Kerala: SEO, Meta and Google Ads, social media, Reels and posters for agencies and businesses." image={imgSrc(media.about, 1200, 630)}>
+  <script type="application/ld+json" slot="head" set:html={profileLd} />
   <section class="wrap grid items-start gap-14 pt-12 md:pt-20 lg:grid-cols-[0.9fr_1.1fr]">
     <div class="reveal lg:sticky lg:top-28">
       <img src={imgSrc(media.about, 880, 1100)} srcset={imgSrcSet(media.about, [460, 880], 1.25)} sizes="(min-width: 1024px) 40vw, 90vw" width="880" height="1100" alt="Shimil Shaji standing by a pillar" data-tilt="-6,3" class="w-full rounded-lg object-cover shadow-[0_40px_80px_-30px_rgba(0,0,0,.35)]" />

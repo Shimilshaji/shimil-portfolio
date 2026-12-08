@@ -3,10 +3,11 @@
 // right, a logo strip, a split "about" block, a filterable card grid (the blog), feature cards that
 // cascade in, a dark call-to-action band. Content is Shimil's own (from the original site).
 import SiteLayout from "../layouts/SiteLayout.astro";
-import HomeBlog from "../components/blog/HomeBlog";
+import PostTile from "../components/site/PostTile";
+import { buildCategories, buildPosts, coversFirst } from "../wix/blog/build-data";
 import media from "../data/media.json";
 import { imgSrc, imgSrcSet } from "../wix/media";
-import { page } from "../links";
+import { categoryHref, page } from "../links";
 
 const logos = [
   { src: media.logoIndianish, alt: "Indianish Overseas", href: "#job-indianish" },
@@ -49,10 +50,40 @@ const reels = [
   { img: media.reel4, href: "https://www.instagram.com/http.shimil/reel/DcqbjtPqa-3/", label: "Instagram Reel 4" },
   { img: media.reel5, href: "https://www.instagram.com/http.shimil/reel/DbicAqzqLcC/", label: "Instagram Reel 5" },
 ];
+// The blog strip is static HTML from the build: posts with a cover lead, six cards.
+const [blogPosts, blogCategories] = await Promise.all([buildPosts().then(coversFirst), buildCategories()]);
+const homePosts = blogPosts.slice(0, 6);
+const blogPills = blogCategories.filter((c) => c.postCount > 0);
+const blogTotal = blogPosts.length;
+const catLabel = (ids: string[]) => blogCategories.find((c) => ids.includes(c.id))?.label;
+
+const siteUrl = new URL(page(), Astro.site).href;
 const personLd = JSON.stringify({
-  "@context": "https://schema.org", "@type": "Person", name: "Shimil Shaji", jobTitle: "Digital Marketer and Content Creator",
-  address: { "@type": "PostalAddress", addressLocality: "Changanassery", addressRegion: "Kerala", addressCountry: "IN" },
-  sameAs: ["https://www.linkedin.com/in/shimil-shaji-57026b2a0", "https://www.instagram.com/http.shimil/"],
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}#person`,
+      name: "Shimil Shaji",
+      url: siteUrl,
+      image: imgSrc(media.hero, 800, 800),
+      email: "mailto:shimilshaji9@gmail.com",
+      jobTitle: "Freelance Digital Marketer and Content Creator",
+      description: "Freelance digital marketer in Changanassery, Kerala, offering SEO, social media marketing, Meta Ads, Google Ads and content creation.",
+      address: { "@type": "PostalAddress", addressLocality: "Changanassery", addressRegion: "Kerala", addressCountry: "IN" },
+      knowsAbout: ["Search Engine Optimization", "Social Media Marketing", "Meta Ads", "Google Ads", "Google Business Profile", "Lead Generation", "Video Editing", "Instagram Reels", "Content Creation"],
+      hasCredential: { "@type": "EducationalOccupationalCredential", name: "Advanced Diploma in Digital Marketing" },
+      sameAs: ["https://www.linkedin.com/in/shimil-shaji-57026b2a0", "https://www.instagram.com/http.shimil/"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}#website`,
+      name: "Shimil Shaji",
+      url: siteUrl,
+      inLanguage: "en",
+      publisher: { "@id": `${siteUrl}#person` },
+    },
+  ],
 });
 ---
 
@@ -63,7 +94,7 @@ const personLd = JSON.stringify({
   <section id="top" class="wrap grid items-center gap-12 pt-10 pb-16 md:pt-16 lg:grid-cols-[1.05fr_1fr]">
     <div data-parallax="-0.06">
       <p class="eyebrow reveal">Freelance digital marketer · Changanassery, Kerala</p>
-      <h1 class="mt-5 text-[46px] font-extrabold sm:text-[60px] lg:text-[76px]"><span class="line"><span style="--d:100ms">Digital Marketer</span></span><span class="line"><span style="--d:220ms">&amp; Content</span></span><span class="line"><span style="--d:340ms">Creator</span></span></h1>
+      <h1 class="mt-5 text-[46px] font-extrabold sm:text-[60px] lg:text-[76px]"><span class="line"><span style="--d:100ms">Digital Marketer</span></span> <span class="line"><span style="--d:220ms">&amp; Content</span></span> <span class="line"><span style="--d:340ms">Creator</span></span></h1>
       <p class="reveal mt-6 max-w-[34ch] text-[19px] leading-relaxed text-muted-foreground" style="--d:160ms">Hire me for SEO, social media marketing, Meta Ads, Google Ads and content creation. I'm Shimil Shaji, and I help businesses in Kerala grow online.</p>
       <div class="reveal mt-9 flex flex-wrap items-center gap-5" style="--d:240ms">
         <a href={page("Shimil-Shaji-CV.pdf")} download class="inline-flex items-center gap-2 rounded-control bg-primary px-7 py-3.5 text-[16px] font-semibold text-primary-foreground no-underline shadow-[0_10px_30px_-10px_rgba(0,0,0,.5)] transition-transform hover:-translate-y-0.5">
@@ -169,12 +200,28 @@ const personLd = JSON.stringify({
     </div>
   </section>
 
-  <!-- Blog: pills + card grid, loaded live from Wix -->
+  <!-- Blog: pills + card grid, built from Wix at build time -->
   <section id="blog" class="wrap py-16 text-center">
     <p class="eyebrow reveal">Latest from the blog</p>
     <h2 class="reveal mt-4 text-[40px] font-extrabold md:text-[52px]" style="--d:80ms">Ideas, insights &amp; digital growth</h2>
     <p class="reveal mx-auto mt-5 max-w-xl text-[18px] text-muted-foreground" style="--d:140ms">Practical notes on SEO, digital marketing, Instagram, AI tools and technology.</p>
-    <HomeBlog client:only="react" />
+    {blogPills.length > 1 && (
+      <nav aria-label="Blog categories" class="reveal mt-8 flex flex-wrap justify-center gap-2">
+        <a href={page("blog/")} class="rounded-control bg-primary px-4 py-2 text-[14px] font-semibold text-primary-foreground no-underline">All</a>
+        {blogPills.map((c) => <a href={categoryHref(c.slug)} class="rounded-control bg-secondary px-4 py-2 text-[14px] font-semibold text-foreground no-underline hover:bg-border">{c.label}</a>)}
+      </nav>
+    )}
+    <div class="mt-12 grid gap-x-8 gap-y-14 text-left md:grid-cols-2">
+      {homePosts.slice(0, 2).map((p, i) => <PostTile post={p} category={catLabel(p.categoryIds)} size="lg" delay={i * 120} lag={i} />)}
+    </div>
+    {homePosts.length > 2 && (
+      <div class="mt-14 grid gap-x-8 gap-y-14 text-left sm:grid-cols-2 lg:grid-cols-4">
+        {homePosts.slice(2, 6).map((p, i) => <PostTile post={p} category={catLabel(p.categoryIds)} delay={i * 100} lag={i + 1} />)}
+      </div>
+    )}
+    <a href={page("blog/")} class="mt-14 inline-flex items-center gap-2 rounded-control border border-border px-6 py-3 text-[15px] font-semibold text-foreground no-underline hover:bg-secondary">
+      Show all ({blogTotal} articles) <span aria-hidden="true">→</span>
+    </a>
   </section>
 
   <!-- Instagram -->

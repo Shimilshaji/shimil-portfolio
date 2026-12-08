@@ -1,10 +1,18 @@
 ---
+// The old article address (blog/post/?slug=…) from before posts had their own pages: sends the
+// visitor to /blog/<slug>/. Kept out of search results; the post pages carry the canonical URLs.
 import SiteLayout from "../../../layouts/SiteLayout.astro";
-import PostPage from "../../../components/blog/PostPage";
+import { page } from "../../../links";
+const blog = page("blog/");
 ---
 
-<SiteLayout title="Article | Shimil Shaji" description="An article by Shimil Shaji on SEO, digital marketing, Instagram and AI tools.">
-  <section class="wrap">
-    <PostPage client:only="react" />
+<SiteLayout title="Article moved | Shimil Shaji" description="This article has moved to its own page on the blog." noindex>
+  <script is:inline slot="head" define:vars={{ blog }}>
+    var s = new URLSearchParams(location.search).get("slug");
+    location.replace(blog + (s ? encodeURIComponent(s) + "/" : ""));
+  </script>
+  <section class="wrap py-24 text-center">
+    <h1 class="text-[40px] font-extrabold">This article has moved</h1>
+    <a href={blog} class="mt-8 inline-flex rounded-control bg-primary px-6 py-3 font-semibold text-primary-foreground no-underline">See all articles</a>
   </section>
 </SiteLayout>

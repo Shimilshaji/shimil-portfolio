@@ -1,14 +1,12 @@
 ---
 // Home — the portfolio, laid out after the reference video: big-type hero with the photo on the
-// right, a logo strip, a split "about" block, a filterable card grid (the blog), feature cards that
+// right, a logo strip, a split "about" block, feature cards that
 // cascade in, a dark call-to-action band. Content is Shimil's own (from the original site).
 import SiteLayout from "../layouts/SiteLayout.astro";
-import PostTile from "../components/site/PostTile";
-import { buildCategories, buildPosts, coversFirst } from "../wix/blog/build-data";
 import media from "../data/media.json";
 import reelData from "../data/reels.json";
 import { imgSrc, imgSrcSet } from "../wix/media";
-import { categoryHref, page } from "../links";
+import { page } from "../links";
 
 const logos = [
   { src: media.logoIndianish, alt: "Indianish Overseas", href: "#job-indianish" },
@@ -52,13 +50,6 @@ const reels = (reelData as { id: string; code: string; permalink: string; poster
   posterUrl: r.poster.startsWith("https://static.wixstatic.com") ? imgSrc(r.poster, 540, 960) : r.poster.startsWith("http") ? r.poster : page(r.poster),
   videoUrl: r.video ? page(r.video) : null,
 }));
-// The blog strip is static HTML from the build: posts with a cover lead, six cards.
-const [blogPosts, blogCategories] = await Promise.all([buildPosts().then(coversFirst), buildCategories()]);
-const homePosts = blogPosts.slice(0, 6);
-const blogPills = blogCategories.filter((c) => c.postCount > 0);
-const blogTotal = blogPosts.length;
-const catLabel = (ids: string[]) => blogCategories.find((c) => ids.includes(c.id))?.label;
-
 const siteUrl = new URL(page(), Astro.site).href;
 const personLd = JSON.stringify({
   "@context": "https://schema.org",
@@ -137,7 +128,7 @@ const personLd = JSON.stringify({
         <img src={imgSrc(media.hero, 880, 1100)} srcset={imgSrcSet(media.hero, [440, 660, 880], 1.25)} sizes="(min-width: 1024px) 440px, 90vw" width="880" height="1100" alt="Portrait of Shimil Shaji" class="h-full w-full object-cover" fetchpriority="high" />
       </div>
       <div class="absolute bottom-8 -left-2 rounded-md bg-background/95 px-5 py-4 shadow-[0_20px_40px_-15px_rgba(0,0,0,.25)] backdrop-blur sm:left-0">
-        <p class="text-[26px] font-extrabold leading-none">30K+</p>
+        <p class="text-[26px] font-extrabold leading-none tabular-nums" data-count="30000" data-final="30K+">30K+</p>
         <p class="mt-1 text-[13px] font-semibold text-muted-foreground">followers on Instagram</p>
       </div>
     </div>
@@ -147,7 +138,7 @@ const personLd = JSON.stringify({
   <section aria-label="Companies I've worked with" class="wrap">
     <div class="flex items-center gap-3 overflow-x-auto border-y border-border py-6 sm:justify-between">
       {logos.map((l, i) => (
-        <a href={l.href} data-lag={i} class={`reveal grid h-[72px] min-w-[120px] place-items-center rounded-md px-4 transition-all hover:bg-secondary ${l.dark ? "bg-primary hover:bg-primary" : ""}`} style={`--d:${i * 70}ms`}>
+        <a href={l.href} data-lag={i} class={`reveal grid h-[72px] min-w-[120px] place-items-center rounded-md px-4 transition-all hover:bg-secondary ${l.dark ? "bg-[hsl(220_10%_8%)] hover:bg-[hsl(220_10%_8%)]" : "dark:bg-white dark:hover:bg-white"}`} style={`--d:${i * 70}ms`}>
           <img src={l.src} alt={l.alt} class={`max-h-11 max-w-[120px] object-contain transition ${l.dark ? "" : "grayscale hover:grayscale-0"}`} loading="lazy" />
         </a>
       ))}
@@ -211,7 +202,7 @@ const personLd = JSON.stringify({
               <h3 class="mt-2 text-[24px] font-bold">{j.role}</h3>
               <p class="mt-1 text-[16px] font-semibold text-muted-foreground">{j.org}</p>
             </div>
-            <span class={`grid h-16 w-24 shrink-0 place-items-center rounded-md p-2 ${j.dark ? "bg-primary" : "bg-background"}`}>
+            <span class={`grid h-16 w-24 shrink-0 place-items-center rounded-md p-2 ${j.dark ? "bg-[hsl(220_10%_8%)]" : "bg-background dark:bg-white"}`}>
               <img src={j.logo} alt={`${j.org.split(",")[0]} logo`} class="max-h-12 max-w-full object-contain" loading="lazy" />
             </span>
           </div>
@@ -223,29 +214,6 @@ const personLd = JSON.stringify({
     </div>
   </section>
 
-  <!-- Blog: pills + card grid, built from Wix at build time -->
-  <section id="blog" class="wrap py-16 text-center">
-    <p class="eyebrow reveal">Latest from the blog</p>
-    <h2 class="reveal mt-4 text-[40px] font-extrabold md:text-[52px]" style="--d:80ms">Ideas, insights &amp; digital growth</h2>
-    <p class="reveal mx-auto mt-5 max-w-xl text-[18px] text-muted-foreground" style="--d:140ms">Practical notes on SEO, digital marketing, Instagram, AI tools and technology.</p>
-    {blogPills.length > 1 && (
-      <nav aria-label="Blog categories" class="reveal mt-8 flex flex-wrap justify-center gap-2">
-        <a href={page("blog/")} class="rounded-control bg-primary px-4 py-2 text-[14px] font-semibold text-primary-foreground no-underline">All</a>
-        {blogPills.map((c) => <a href={categoryHref(c.slug)} class="rounded-control bg-secondary px-4 py-2 text-[14px] font-semibold text-foreground no-underline hover:bg-border">{c.label}</a>)}
-      </nav>
-    )}
-    <div class="mt-12 grid gap-x-8 gap-y-14 text-left md:grid-cols-2">
-      {homePosts.slice(0, 2).map((p, i) => <PostTile post={p} category={catLabel(p.categoryIds)} size="lg" delay={i * 120} lag={i} />)}
-    </div>
-    {homePosts.length > 2 && (
-      <div class="mt-14 grid gap-x-8 gap-y-14 text-left sm:grid-cols-2 lg:grid-cols-4">
-        {homePosts.slice(2, 6).map((p, i) => <PostTile post={p} category={catLabel(p.categoryIds)} delay={i * 100} lag={i + 1} />)}
-      </div>
-    )}
-    <a href={page("blog/")} class="mt-14 inline-flex items-center gap-2 rounded-control border border-border px-6 py-3 text-[15px] font-semibold text-foreground no-underline hover:bg-secondary">
-      Show all ({blogTotal} articles) <span aria-hidden="true">→</span>
-    </a>
-  </section>
 
   <!-- Instagram -->
   <section id="instagram" class="wrap py-24">
@@ -288,6 +256,28 @@ const personLd = JSON.stringify({
     <iframe title="Instagram reel" class="block h-[min(740px,82vh)] w-full rounded-lg bg-background" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen loading="lazy"></iframe>
     <a data-open class="mt-3 block text-center text-[14px] font-semibold text-white no-underline opacity-80 hover:opacity-100" target="_blank" rel="noopener noreferrer">Open on Instagram ↗</a>
   </dialog>
+  <script>
+    // Followers box: counts up from 0 to 30,000 when it comes into view, then settles on "30K+".
+    // The HTML already says 30K+, so without JavaScript or with reduced motion nothing changes.
+    document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const target = Number(el.dataset.count), final = el.dataset.final ?? String(target);
+      el.textContent = "0";
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        const start = performance.now() + 500, dur = 1800;
+        const step = (now: number) => {
+          const t = Math.min(Math.max((now - start) / dur, 0), 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = t < 1 ? Math.round(target * eased).toLocaleString("en-IN") : final;
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, { threshold: 0.6 });
+      io.observe(el);
+    });
+  </script>
   <script>
     const player = document.getElementById("reel-player") as HTMLDialogElement | null;
     const frame = player?.querySelector("iframe");

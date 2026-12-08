@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Shimil Shaji — portfolio. Direction from the user's reference video: a bright white canvas,
    near-black type and controls, soft grey surfaces, pill buttons, large rounded cards, a
@@ -29,8 +30,28 @@
   --font-sans: 'Urbanist', system-ui, sans-serif;
 }
 
+/* Dark mode: html.dark (set before paint in SiteLayout from the saved choice or the device
+   setting). Same roles, inverted: buttons turn light on a near-black canvas. */
+html.dark {
+  color-scheme: dark;
+  --color-background: hsl(225 8% 7%);
+  --color-foreground: hsl(220 15% 95%);
+  --color-primary: hsl(220 15% 95%);
+  --color-primary-foreground: hsl(225 8% 7%);
+  --color-secondary: hsl(225 7% 13%);
+  --color-secondary-foreground: hsl(220 15% 95%);
+  --color-muted-foreground: hsl(220 8% 68%);
+  --color-border: hsl(225 6% 21%);
+  --color-destructive: hsl(0 72% 62%);
+  --color-tint-green: hsl(150 18% 15%);
+  --color-tint-rose: hsl(350 18% 16%);
+  --color-tint-blue: hsl(225 22% 17%);
+  --color-tint-sand: hsl(35 16% 15%);
+}
+
 @layer base {
   html { scroll-behavior: smooth; }
+  body { transition: background-color .3s ease, color .3s ease; }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);

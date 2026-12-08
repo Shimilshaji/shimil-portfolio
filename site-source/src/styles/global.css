@@ -122,3 +122,14 @@ html.dark {
 @keyframes theme-pulse { 0% { box-shadow: 0 0 0 0 hsl(212 90% 55% / .55); } 100% { box-shadow: 0 0 0 16px hsl(212 90% 55% / 0); } }
 .theme-pulse { animation: theme-pulse 1.4s ease-out 4; }
 @media (prefers-reduced-motion: reduce) { .theme-pulse { animation: none; } }
+
+/* Company logo strip: an endless left-scrolling row. The track holds the list twice, so moving it
+   by half its width loops without a jump. Pauses on hover or keyboard focus. */
+.logo-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.logo-track { display: flex; width: max-content; gap: 12px; padding-right: 12px; animation: logo-scroll 28s linear infinite; }
+.logo-marquee:hover .logo-track, .logo-marquee:focus-within .logo-track { animation-play-state: paused; }
+@keyframes logo-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .logo-track { animation: none; }
+}

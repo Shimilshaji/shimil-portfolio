@@ -15,6 +15,7 @@ const logos = [
   { src: media.logoImmied, alt: "ImmiEd Global Study Consultants", href: "#job-immilaw" },
   { src: media.logoPfs, alt: "PFS Loan Hub", href: "#job-pfs" },
   { src: media.logoInterio, alt: "Interio Interiors", href: "#job-interio" },
+  { src: "https://dotinacademy.com/wp-content/uploads/2024/11/Dotin-Digital-Academy-Logo-1024x316.png", alt: "Dotin Digital Academy", href: "#certificate", dark: true },
 ];
 
 const jobs = [
@@ -137,15 +138,16 @@ const personLd = JSON.stringify({
     </div>
   </section>
 
-  <!-- Logo strip -->
+  <!-- Logo strip: scrolls on its own, pauses on hover/focus; the list is drawn twice for a seamless loop -->
   <section aria-label="Companies I've worked with" class="wrap">
-    <div class="flex items-center gap-3 overflow-x-auto border-y border-border py-6 sm:justify-between">
-      {logos.map((l, i) => (
-        <a href={l.href} data-lag={i} class={`reveal grid h-[72px] min-w-[120px] place-items-center rounded-md px-4 transition-all hover:bg-secondary ${l.dark ? "bg-[hsl(220_10%_8%)] hover:bg-[hsl(220_10%_8%)]" : "dark:bg-white dark:hover:bg-white"}`} style={`--d:${i * 70}ms`}>
-          <img src={l.src} alt={l.alt} class={`max-h-11 max-w-[120px] object-contain transition ${l.dark ? "" : "grayscale hover:grayscale-0"}`} loading="lazy" />
-        </a>
-      ))}
-      <a href="#experience" class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border text-foreground no-underline hover:bg-secondary" aria-label="See my experience">→</a>
+    <div class="logo-marquee reveal border-y border-border py-6">
+      <div class="logo-track">
+        {[0, 1].map((copy) => logos.map((l) => (
+          <a href={l.href} aria-hidden={copy ? "true" : undefined} tabindex={copy ? -1 : undefined} class={`grid h-[72px] min-w-[140px] shrink-0 place-items-center rounded-md px-4 transition-colors hover:bg-secondary ${l.dark ? "bg-[hsl(220_10%_8%)] hover:bg-[hsl(220_10%_8%)]" : "dark:bg-white dark:hover:bg-white"}`}>
+            <img src={l.src} alt={copy ? "" : l.alt} class={`max-h-11 max-w-[130px] object-contain transition ${l.dark ? "" : "grayscale hover:grayscale-0"}`} />
+          </a>
+        )))}
+      </div>
     </div>
   </section>
 

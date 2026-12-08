@@ -5,7 +5,8 @@ import { postHref } from "../../links";
 import { imgAttrs } from "../../wix/media";
 import type { PostSummary } from "../../wix/blog/types";
 
-export default function PostTile({ post, category, size = "md", delay = 0, lag }: { post: PostSummary; category?: string; size?: "lg" | "md"; delay?: number; lag?: number }) {
+export default function PostTile({ post, category, size = "md", delay = 0, lag, headingLevel = 3 }: { post: PostSummary; category?: string; size?: "lg" | "md"; delay?: number; lag?: number; /** 2 where the cards sit right under the page H1 (the blog page). */ headingLevel?: 2 | 3 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const img = imgAttrs(post.coverUrl, size === "lg" ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 33vw, 100vw", 10 / 16);
   return (
     <a href={postHref(post.slug)} className="reveal group flex flex-col text-foreground no-underline" style={{ ["--d" as string]: `${delay}ms` }} data-lag={lag}>
@@ -25,7 +26,7 @@ export default function PostTile({ post, category, size = "md", delay = 0, lag }
         {category && <span className="font-semibold uppercase tracking-[0.12em]">{category}</span>}
         {postMetaLine(post) && <time dateTime={post.dateISO}>{postMetaLine(post)}</time>}
       </div>
-      <h3 className={`mt-2 font-bold leading-snug transition-opacity group-hover:opacity-70 ${size === "lg" ? "text-[26px]" : "text-[20px]"}`}>{post.title}</h3>
+      <Heading className={`mt-2 font-bold leading-snug transition-opacity group-hover:opacity-70 ${size === "lg" ? "text-[26px]" : "text-[20px]"}`}>{post.title}</Heading>
       {post.excerpt && <p className="mt-2 line-clamp-2 text-[15px] text-muted-foreground">{post.excerpt}</p>}
       {post.authorName && <p className="mt-3 text-[14px] font-semibold">{post.authorName}</p>}
     </a>

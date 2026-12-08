@@ -49,11 +49,11 @@ const ld = JSON.stringify({
         </nav>
       )}
       <div class="grid gap-x-8 gap-y-14 md:grid-cols-2">
-        {posts.slice(0, 2).map((p, i) => <PostTile post={p} category={label(p.categoryIds)} size="lg" delay={i * 120} lag={i} />)}
+        {posts.slice(0, 2).map((p, i) => <PostTile post={p} category={label(p.categoryIds)} size="lg" delay={i * 120} lag={i} headingLevel={2} />)}
       </div>
       {posts.length > 2 && (
         <div class="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.slice(2).map((p, i) => <PostTile post={p} category={label(p.categoryIds)} delay={(i % 3) * 100} lag={i % 3} />)}
+          {posts.slice(2).map((p, i) => <PostTile post={p} category={label(p.categoryIds)} delay={(i % 3) * 100} lag={i % 3} headingLevel={2} />)}
         </div>
       )}
     </div>

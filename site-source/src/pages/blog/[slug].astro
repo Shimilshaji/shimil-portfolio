@@ -49,7 +49,7 @@ const ld = JSON.stringify({
       ...(post.dateISO ? { datePublished: post.dateISO } : {}),
       ...(post.updatedISO || post.dateISO ? { dateModified: post.updatedISO || post.dateISO } : {}),
       author: person,
-      publisher: { "@id": personId },
+      publisher: person,
       ...(categories.length ? { articleSection: categories.map((c) => c.label) } : {}),
       ...(tags.length ? { keywords: tags.map((t) => t.label).join(", ") } : {}),
       inLanguage: "en",

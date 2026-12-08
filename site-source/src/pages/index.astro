@@ -257,15 +257,46 @@ const personLd = JSON.stringify({
     </div>
     <div class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
       {reels.map((r, i) => (
-        <a href={r.href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${r.label} on Instagram`} data-lag={i} class={`reveal zoom-in group relative block overflow-hidden rounded-lg bg-secondary ${i % 2 ? "lg:mt-10" : ""}`} style={`--d:${i * 90}ms`}>
+        <a href={r.href} target="_blank" rel="noopener noreferrer" data-reel={r.href.match(/\/reel\/([^/]+)/)?.[1]} aria-label={`Play ${r.label}`} data-lag={i} class={`reveal zoom-in group relative block overflow-hidden rounded-lg bg-secondary ${i % 2 ? "lg:mt-10" : ""}`} style={`--d:${i * 90}ms`}>
           <img src={imgSrc(r.img, 540, 960)} width="540" height="960" loading="lazy" alt={`${r.label} thumbnail`} class="aspect-[9/16] w-full object-cover group-hover:scale-[1.05]" />
-          <span class="absolute bottom-3 left-3 grid h-10 w-10 place-items-center rounded-full bg-background/90 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
-            <svg viewBox="0 0 24 24" class="ml-0.5 h-4 w-4" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span class="absolute inset-0 grid place-items-center bg-black/0 transition-colors group-hover:bg-black/20" aria-hidden="true">
+            <span class="grid h-14 w-14 place-items-center rounded-full bg-background/90 shadow-lg transition-transform group-hover:scale-110">
+              <svg viewBox="0 0 24 24" class="ml-1 h-6 w-6" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </span>
           </span>
         </a>
       ))}
     </div>
   </section>
+
+  <!-- Reel player: Instagram's own embed, loaded only when a reel is clicked -->
+  <dialog id="reel-player" aria-label="Instagram reel" class="m-auto w-[min(420px,94vw)] overflow-visible rounded-lg bg-transparent p-0 backdrop:bg-black/80">
+    <button type="button" data-close class="absolute -top-12 right-0 grid h-10 w-10 place-items-center rounded-full bg-background text-foreground shadow" aria-label="Close video">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <iframe title="Instagram reel" class="block h-[min(740px,82vh)] w-full rounded-lg bg-background" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen loading="lazy"></iframe>
+    <a data-open class="mt-3 block text-center text-[14px] font-semibold text-white no-underline opacity-80 hover:opacity-100" target="_blank" rel="noopener noreferrer">Open on Instagram ↗</a>
+  </dialog>
+  <script>
+    const player = document.getElementById("reel-player") as HTMLDialogElement | null;
+    const frame = player?.querySelector("iframe");
+    const openLink = player?.querySelector<HTMLAnchorElement>("[data-open]");
+    document.querySelectorAll<HTMLAnchorElement>("a[data-reel]").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        // New-tab clicks and browsers without <dialog> keep the plain link to Instagram.
+        if (!player || !frame || typeof player.showModal !== "function" || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        frame.src = `https://www.instagram.com/reel/${a.dataset.reel}/embed/`;
+        if (openLink) openLink.href = a.href;
+        player.showModal();
+      });
+    });
+    const close = () => player?.close();
+    player?.querySelector("[data-close]")?.addEventListener("click", close);
+    player?.addEventListener("click", (e) => { if (e.target === player) close(); });
+    // Stop the video when the player closes (Esc, button or backdrop).
+    player?.addEventListener("close", () => { if (frame) frame.src = "about:blank"; });
+  </script>
 
   <!-- Education & certificate -->
   <section id="certificate" class="wrap py-16">

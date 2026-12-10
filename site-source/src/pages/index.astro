@@ -15,7 +15,7 @@ const logos = [
   { src: media.logoImmied, alt: "ImmiEd Global Study Consultants", href: "#job-immilaw" },
   { src: media.logoPfs, alt: "PFS Loan Hub", href: "#job-pfs" },
   { src: media.logoInterio, alt: "Interio Interiors", href: "#job-interio", ink: "--b:.6;--c:20" },
-  { src: "https://dotinacademy.com/wp-content/uploads/2024/11/Dotin-Digital-Academy-Logo-1024x316.png", alt: "Dotin Digital Academy", href: "#certificate", clear: true },
+  { src: "https://dotinacademy.com/wp-content/uploads/2024/11/Dotin-Digital-Academy-Logo-1024x316.png", alt: "Dotin Digital Marketing Academy", href: "#certificate", clear: true },
   { src: "https://drshamithasayurveda.in/wp-content/themes/dr-shamithas-ayurvedha/assets/img/logo/logo.jpeg", alt: "Dr. Shamitha’s Ayurveda", ink: "--b:.7;--c:20", crop: true },
   { src: "https://sanitaronline.com/wp-content/uploads/2023/03/logo-1-1536x768.png", alt: "Sanitar Online", clear: true },
 ];
@@ -68,6 +68,7 @@ const personLd = JSON.stringify({
       image: imgSrc(media.hero, 800, 800),
       email: "mailto:shimilshaji9@gmail.com",
       jobTitle: "Freelance Digital Marketer and Content Creator",
+      worksFor: { "@type": "Organization", name: "Touchworld Technology", address: { "@type": "PostalAddress", addressLocality: "Kochi", addressRegion: "Kerala", addressCountry: "IN" } },
       description: "Freelance digital marketer in Changanassery, Kerala, offering SEO, social media marketing, Meta Ads, Google Ads and content creation.",
       address: { "@type": "PostalAddress", addressLocality: "Changanassery", addressRegion: "Kerala", addressCountry: "IN" },
       knowsAbout: ["Search Engine Optimization", "Social Media Marketing", "Meta Ads", "Google Ads", "Google Business Profile", "Lead Generation", "Video Editing", "Instagram Reels", "Content Creation"],
@@ -113,17 +114,16 @@ const personLd = JSON.stringify({
   <!-- Hero -->
   <section id="top" class="wrap grid items-center gap-12 pt-10 pb-16 md:pt-16 lg:grid-cols-[1.05fr_1fr]">
     <div data-parallax="-0.06">
-      <p class="eyebrow reveal">Freelance digital marketer · Changanassery, Kerala</p>
-      <h1 class="mt-5 text-[46px] font-extrabold sm:text-[60px] lg:text-[76px]"><span class="line"><span style="--d:100ms">Digital Marketer</span></span> <span class="line"><span style="--d:220ms">&amp; Content</span></span> <span class="line"><span style="--d:340ms">Creator</span></span></h1>
-      <p class="reveal mt-6 max-w-[34ch] text-[19px] leading-relaxed text-muted-foreground" style="--d:160ms">Hire me for SEO, social media marketing, Meta Ads, Google Ads and content creation. I'm Shimil Shaji, and I help businesses in Kerala grow online.</p>
+      <p class="eyebrow reveal">SEO · Social media · Paid ads · Content</p>
+      <h1 class="mt-5 text-[46px] font-extrabold sm:text-[60px] lg:text-[76px]"><span class="line"><span style="--d:100ms">Freelance Digital</span></span> <span class="line"><span style="--d:220ms">Marketer in</span></span> <span class="line"><span style="--d:340ms">Changanassery</span></span></h1>
+      <p class="reveal mt-6 max-w-[34ch] text-[19px] leading-relaxed text-muted-foreground" style="--d:160ms">I'm Shimil Shaji. Hire me for SEO, social media marketing, Meta Ads, Google Ads and content creation to help your business in Kerala grow online.</p>
       <div class="reveal mt-9 flex flex-wrap items-center gap-5" style="--d:240ms">
-        <a href={page("Shimil-Shaji-CV.pdf")} download class="inline-flex items-center gap-2 rounded-control bg-primary px-7 py-3.5 text-[16px] font-semibold text-primary-foreground no-underline shadow-[0_10px_30px_-10px_rgba(0,0,0,.5)] transition-transform hover:-translate-y-0.5">
-          <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>
-          Download CV
+        <a href="#contact" class="inline-flex items-center gap-2 rounded-control bg-primary px-7 py-3.5 text-[16px] font-semibold text-primary-foreground no-underline shadow-[0_10px_30px_-10px_rgba(0,0,0,.5)] transition-transform hover:-translate-y-0.5">
+          Get in touch
         </a>
-        <a href="#contact" class="text-[16px] font-semibold text-foreground underline decoration-border decoration-2 underline-offset-8 hover:decoration-foreground">Get in touch</a>
+        <a href={page("Shimil-Shaji-CV.pdf")} download class="text-[16px] font-semibold text-foreground underline decoration-border decoration-2 underline-offset-8 hover:decoration-foreground">Download CV</a>
       </div>
-      <p class="reveal mt-8 flex items-center gap-2 text-[15px] text-muted-foreground" style="--d:300ms"><span class="h-2 w-2 rounded-full bg-[hsl(145_55%_40%)]" aria-hidden="true"></span>Open to full-time roles. Based in Kerala, India.</p>
+      <p class="reveal mt-8 flex items-center gap-2 text-[15px] text-muted-foreground" style="--d:300ms"><span class="h-2 w-2 rounded-full bg-[hsl(145_55%_40%)]" aria-hidden="true"></span>Open to new freelance projects. Based in Changanassery, Kerala.</p>
     </div>
     <div class="hero-photo relative" data-parallax="0.16">
       <svg class="pointer-events-none absolute -inset-6 h-[calc(100%+48px)] w-[calc(100%+48px)] text-border" viewBox="0 0 400 460" fill="none" aria-hidden="true">
@@ -206,7 +206,7 @@ const personLd = JSON.stringify({
           <div class="flex items-start justify-between gap-4">
             <div>
               <p class="text-[13px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{j.when}</p>
-              <h3 class="mt-2 text-[24px] font-bold">{j.role}</h3>
+              <h3 class="mt-2 text-[24px] font-bold">{j.role}<span class="sr-only"> at {j.org.split(",")[0]}</span></h3>
               <p class="mt-1 text-[16px] font-semibold text-muted-foreground">{j.href ? <a href={j.href} target="_blank" rel="noopener noreferrer" class="text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground">{j.org} ↗</a> : j.org}</p>
             </div>
             <span class={`grid h-16 w-24 shrink-0 place-items-center rounded-md p-2 ${j.dark ? "bg-[hsl(220_10%_8%)]" : "bg-background dark:bg-white"}`}>
@@ -369,8 +369,8 @@ const personLd = JSON.stringify({
         <img src={imgSrc(media.contact, 360, 450)} width="360" height="450" loading="lazy" alt="Shimil Shaji smiling" class="mx-auto h-[220px] w-[176px] rounded-md object-cover md:mx-0" />
         <div>
           <p class="text-[12px] font-semibold uppercase tracking-[0.14em] opacity-70">Let’s connect</p>
-          <h2 class="mt-3 text-[36px] font-extrabold md:text-[48px]">Let’s talk about the role</h2>
-          <p class="mt-4 max-w-lg text-[17px] opacity-80">I’m open to full-time digital marketing and content roles. Email is the quickest way to reach me.</p>
+          <h2 class="mt-3 text-[36px] font-extrabold md:text-[48px]">Let’s talk about your project</h2>
+          <p class="mt-4 max-w-lg text-[17px] opacity-80">Tell me about your business and what you want to achieve. I take on SEO, social media, Meta Ads, Google Ads and content projects for businesses in Kerala. Email is the quickest way to reach me.</p>
           <div class="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
             <a href="mailto:shimilshaji9@gmail.com" class="inline-flex items-center gap-2 rounded-control bg-background px-7 py-3.5 text-[16px] font-semibold text-foreground no-underline transition-transform hover:-translate-y-0.5">
               <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>

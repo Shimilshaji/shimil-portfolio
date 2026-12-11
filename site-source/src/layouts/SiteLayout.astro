@@ -98,9 +98,9 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
       <slot />
     </main>
 
-    <footer class="mt-24 border-t border-border">
+    <footer id="site-footer" class="foot-zoom mt-24 border-t border-border">
       <div class="wrap grid gap-10 py-14 md:grid-cols-[1.2fr_1fr_1.2fr]">
-        <div>
+        <div class="fz" style="--i:0">
           <a href={page()} class="flex items-center gap-2.5 text-[17px] font-bold text-foreground no-underline">
             <span aria-hidden="true" class="grid h-7 w-7 place-items-center rounded-full bg-primary text-[13px] font-extrabold text-primary-foreground">S</span>
             Shimil Shaji
@@ -108,22 +108,22 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
           </a>
           <p class="mt-3 max-w-xs text-[15px] text-muted-foreground">Digital Marketer &amp; Content Creator. Changanassery, Kerala, India.</p>
         </div>
-        <ul class="grid grid-cols-2 gap-x-8 gap-y-3 text-[16px]">
-          {nav.map((n) => <li><a href={n.href} class="text-foreground no-underline hover:opacity-60">{n.label}</a></li>)}
+        <ul class="fz grid grid-cols-2 gap-x-8 gap-y-3 text-[16px]" style="--i:1">
+          {nav.map((n) => <li><a href={n.href} class="fz-link text-foreground no-underline hover:opacity-60">{n.label}</a></li>)}
         </ul>
-        <div>
+        <div class="fz" style="--i:2">
           <p class="text-[16px] font-bold">Get in touch</p>
-          <a href="mailto:shimilshaji9@gmail.com" class="mt-3 flex items-center justify-between gap-4 rounded-control bg-secondary px-5 py-3 text-[15px] text-foreground no-underline transition-colors hover:bg-border">
+          <a href="mailto:shimilshaji9@gmail.com" class="fz-link mt-3 flex items-center justify-between gap-4 rounded-control bg-secondary px-5 py-3 text-[15px] text-foreground no-underline transition-colors hover:bg-border">
             shimilshaji9@gmail.com
             <span aria-hidden="true">→</span>
           </a>
           <div class="mt-4 flex gap-5 text-[15px] font-semibold">
-            <a href="https://www.linkedin.com/in/shimil-shaji-57026b2a0" target="_blank" rel="noopener noreferrer" class="text-foreground no-underline hover:opacity-60">LinkedIn ↗</a>
-            <a href="https://www.instagram.com/http.shimil/" target="_blank" rel="noopener noreferrer" class="text-foreground no-underline hover:opacity-60">Instagram ↗</a>
+            <a href="https://www.linkedin.com/in/shimil-shaji-57026b2a0" target="_blank" rel="noopener noreferrer" class="fz-link text-foreground no-underline hover:opacity-60">LinkedIn ↗</a>
+            <a href="https://www.instagram.com/http.shimil/" target="_blank" rel="noopener noreferrer" class="fz-link text-foreground no-underline hover:opacity-60">Instagram ↗</a>
           </div>
         </div>
       </div>
-      <div class="wrap flex flex-wrap justify-between gap-3 border-t border-border pt-6 pb-24 text-[14px] text-muted-foreground">
+      <div class="fz wrap flex flex-wrap justify-between gap-3 border-t border-border pt-6 pb-24 text-[14px] text-muted-foreground">
         <span>© {new Date().getFullYear()} Shimil Shaji · Kerala, India</span>
         <a href={`${path}#top`} class="text-muted-foreground no-underline hover:text-foreground">Back to top ↑</a>
       </div>
@@ -198,6 +198,18 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
       const onScroll = () => header.classList.toggle("scrolled", scrollY > 8);
       addEventListener("scroll", onScroll, { passive: true });
       onScroll();
+
+      // Footer: its parts zoom in one by one when it scrolls into view.
+      const footer = document.getElementById("site-footer");
+      if (footer && "IntersectionObserver" in window) {
+        footer.classList.add("fz-ready");
+        const fio = new IntersectionObserver(([e]) => {
+          if (!e.isIntersecting) return;
+          footer.classList.add("fz-in");
+          fio.disconnect();
+        }, { threshold: 0.15 });
+        fio.observe(footer);
+      }
       import "../scripts/motion";
     </script>
   </body>

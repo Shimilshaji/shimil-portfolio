@@ -176,3 +176,15 @@ html.dark {
   .site-header > div > a:first-child, .nav-link, .nav-in, #menu-btn { animation: none; }
   .mobile-nav, .m-link, .burger span, .nav-link::after { transition: none; }
 }
+
+/* Footer zoom: parts start slightly small and faded, then zoom to full size in turn.
+   Only hidden once the script has marked the footer ready, so it never stays invisible. */
+.fz-ready .fz { opacity: 0; scale: .9; transition: opacity .7s cubic-bezier(.2,.7,.2,1), scale .8s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 3) * 120ms); }
+.fz-ready.fz-in .fz { opacity: 1; scale: 1; }
+.fz-link { display: inline-block; transition: scale .25s ease, opacity .2s, background-color .2s; }
+a.fz-link.flex { display: flex; }
+.fz-link:hover, .fz-link:focus-visible { scale: 1.06; }
+@media (prefers-reduced-motion: reduce) {
+  .fz-ready .fz { opacity: 1; scale: none; transition: none; }
+  .fz-link:hover, .fz-link:focus-visible { scale: none; }
+}

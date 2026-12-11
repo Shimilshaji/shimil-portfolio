@@ -188,3 +188,20 @@ a.fz-link.flex { display: flex; }
   .fz-ready .fz { opacity: 1; scale: none; transition: none; }
   .fz-link:hover, .fz-link:focus-visible { scale: none; }
 }
+
+/* Header zoom: items zoom in as they drop in on load, and grow a little on hover. */
+@keyframes nav-drop { from { opacity: 0; transform: translateY(-14px) scale(.8); } }
+.site-header > div > a:first-child, .nav-link, .nav-in, #menu-btn, .m-link { transition: scale .25s cubic-bezier(.2,.8,.2,1), opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+.site-header > div > a:first-child:hover, .nav-link:hover, .nav-link:focus-visible, .nav-in:hover, #menu-btn:hover, .m-link:hover { scale: 1.08; }
+
+/* Skills: icons float gently up and down; skill and tool chips bob a little, each out of step. */
+.float-y { animation: float-y 3.2s ease-in-out infinite; animation-delay: var(--f, 0s); }
+@keyframes float-y { 50% { translate: 0 -8px; } }
+.bob { animation: bob 2.8s ease-in-out infinite; animation-delay: var(--f, 0s); transition: scale .2s ease; }
+.bob:hover { animation-play-state: paused; scale: 1.06; }
+@keyframes bob { 50% { translate: 0 -4px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .float-y, .bob { animation: none; }
+  .site-header > div > a:first-child:hover, .nav-link:hover, .nav-in:hover, #menu-btn:hover, .m-link:hover, .bob:hover { scale: none; }
+}

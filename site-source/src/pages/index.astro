@@ -20,6 +20,13 @@ const logos = [
   { src: "https://sanitaronline.com/wp-content/uploads/2023/03/logo-1-1536x768.png", alt: "Sanitar Online", clear: true },
 ];
 
+const stats = [
+  { n: 15, final: "15+", label: "Happy clients" },
+  { n: 30000, final: "30K+", label: "Instagram followers" },
+  { n: 2, final: "2+", label: "Years in digital marketing" },
+  { n: 6, final: "6+", label: "Companies & brands worked with" },
+];
+
 const jobs = [
   { id: "job-touchworld", when: "2026 – Present", role: "Digital Marketing Executive", org: "Touchworld Technology, Kakkanad, Kochi", logo: "https://touchworldtech.com/images/logo-footer.png",
     points: ["Touchworld is a digital marketing agency, and also builds GPS tracking and software products for the UAE.", "Run 360° digital marketing for the agency’s client companies and for Touchworld’s own brand.", "Plan and create social media content, and run paid campaigns.", "Use AI tools across the work: content ideas and scripts, captions and ad copy, creatives, video editing and campaign analysis.", "Work on SEO and each brand’s online presence."] },
@@ -153,6 +160,19 @@ const personLd = JSON.stringify({
     </div>
   </section>
 
+  <!-- Numbers: each one counts up when it scrolls into view -->
+  <section aria-label="Work in numbers" class="wrap pt-16">
+    <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      {stats.map((s, i) => (
+        <div class="reveal rounded-lg border border-border px-6 py-7 text-center transition-shadow hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,.25)]" style={`--d:${i * 110}ms`}>
+          <dt class="sr-only">{s.label}</dt>
+          <dd class="text-[40px] font-extrabold leading-none tabular-nums md:text-[52px]" data-count={s.n} data-final={s.final}>{s.final}</dd>
+          <dd aria-hidden="true" class="mt-3 text-[14px] font-semibold text-muted-foreground md:text-[15px]">{s.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
   <!-- About split -->
   <section id="about" class="wrap grid items-center gap-14 py-24 lg:grid-cols-2">
     <div class="reveal relative mx-auto w-full max-w-[460px]" data-parallax="0.08">
@@ -264,8 +284,8 @@ const personLd = JSON.stringify({
     <a data-open class="mt-3 block text-center text-[14px] font-semibold text-white no-underline opacity-80 hover:opacity-100" target="_blank" rel="noopener noreferrer">Open on Instagram ↗</a>
   </dialog>
   <script>
-    // Followers box: counts up from 0 to 30,000 when it comes into view, then settles on "30K+".
-    // The HTML already says 30K+, so without JavaScript or with reduced motion nothing changes.
+    // Number boxes (followers, clients, years…): count up from 0 when they come into view, then settle on the final text.
+    // The HTML already holds the final text, so without JavaScript or with reduced motion nothing changes.
     document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const target = Number(el.dataset.count), final = el.dataset.final ?? String(target);

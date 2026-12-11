@@ -206,14 +206,14 @@ a.fz-link.flex { display: flex; }
   .site-header > div > a:first-child:hover, .nav-link:hover, .nav-in:hover, #menu-btn:hover, .m-link:hover, .bob:hover { scale: none; }
 }
 
-/* Welcome buddy (bottom-left; the theme button is bottom-right). The round face pops up with a
+/* Welcome buddy (bottom-right). The round face pops up with a
    bounce, then the speech bubble grows out of it. The face is a crop of the contact photo. */
-.welcome { position: fixed; left: 8px; bottom: 0; z-index: 60; display: flex; align-items: flex-end; gap: 10px; flex-direction: row-reverse; justify-content: flex-end; pointer-events: none; }
+.welcome { position: fixed; right: 8px; bottom: 0; z-index: 60; display: flex; align-items: flex-end; gap: 10px; flex-direction: row; justify-content: flex-end; pointer-events: none; }
 .welcome[hidden] { display: none; }
 .welcome-face { height: 170px; width: auto; flex: none; filter: drop-shadow(0 12px 16px rgb(0 0 0 / .25));
   translate: 0 110%; transition: translate .8s cubic-bezier(.3,1.5,.5,1); transform-origin: bottom center; }
-.welcome-bubble { position: relative; max-width: 250px; margin-bottom: 96px; margin-left: -18px; padding: 14px 16px; border-radius: 16px 16px 16px 4px; background: var(--color-background); color: var(--color-foreground); border: 1px solid var(--color-border); box-shadow: 0 20px 40px -18px rgb(0 0 0 / .45);
-  opacity: 0; scale: .4; transform-origin: bottom left; transition: opacity .35s ease .45s, scale .5s cubic-bezier(.3,1.5,.5,1) .45s; pointer-events: auto; }
+.welcome-bubble { position: relative; max-width: 250px; margin-bottom: 96px; margin-right: -18px; padding: 14px 16px; border-radius: 16px 16px 4px 16px; background: var(--color-background); color: var(--color-foreground); border: 1px solid var(--color-border); box-shadow: 0 20px 40px -18px rgb(0 0 0 / .45);
+  opacity: 0; scale: .4; transform-origin: bottom right; transition: opacity .35s ease .45s, scale .5s cubic-bezier(.3,1.5,.5,1) .45s; pointer-events: auto; }
 .welcome-x { position: absolute; top: 6px; right: 10px; font-size: 18px; line-height: 1; opacity: .55; }
 .welcome-x:hover { opacity: 1; }
 .welcome.show .welcome-face { translate: 0 0; animation: buddy-bob 2.6s ease-in-out 1s infinite; }
@@ -222,7 +222,7 @@ a.fz-link.flex { display: flex; }
 .welcome.show .wave { animation: wave 1.4s ease-in-out .9s 2; }
 @keyframes buddy-bob { 50% { transform: translateY(-5px) rotate(-1.5deg); } }
 @keyframes wave { 15%, 45% { rotate: 18deg; } 30%, 60% { rotate: -10deg; } 0%, 75%, 100% { rotate: 0deg; } }
-@media (min-width: 768px) { .welcome { left: 20px; } .welcome-face { height: 230px; } .welcome-bubble { margin-bottom: 140px; } }
+@media (min-width: 768px) { .welcome { right: 20px; } .welcome-face { height: 230px; } .welcome-bubble { margin-bottom: 140px; } }
 @media (prefers-reduced-motion: reduce) {
   .welcome-face, .welcome-bubble { transition: none; }
   .welcome.show .welcome-face, .welcome.show .wave { animation: none; }

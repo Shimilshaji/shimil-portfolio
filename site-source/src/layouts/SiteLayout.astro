@@ -223,14 +223,14 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
         }, { threshold: 0.15 });
         fio.observe(footer);
       }
-      // Welcome buddy: shows once per visit (browser tab session), 1.2s after the page opens,
-      // says hello, and leaves by itself after 9 seconds or when closed.
+      // Welcome buddy: pops up 1.2s after the page opens and stays until the visitor closes it
+      // (× or Let's talk). Once closed, it stays away for the rest of the visit (browser tab session).
       const welcome = document.getElementById("welcome");
-      if (welcome && !sessionStorage.getItem("welcomed")) {
-        sessionStorage.setItem("welcomed", "1");
-        let timer = 0;
+      let welcomeClosed = false;
+      try { welcomeClosed = !!sessionStorage.getItem("welcomeClosed"); } catch {}
+      if (welcome && !welcomeClosed) {
         const hide = () => {
-          clearTimeout(timer);
+          try { sessionStorage.setItem("welcomeClosed", "1"); } catch {}
           welcome.classList.remove("show");
           setTimeout(() => (welcome.hidden = true), 600);
         };
@@ -238,7 +238,6 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
         setTimeout(() => {
           welcome.hidden = false;
           requestAnimationFrame(() => requestAnimationFrame(() => welcome.classList.add("show")));
-          timer = window.setTimeout(hide, 9000);
         }, 1200);
       }
       import "../scripts/motion";

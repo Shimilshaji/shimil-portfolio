@@ -129,6 +129,17 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
       </div>
     </footer>
 
+    <!-- Welcome buddy: a little "me" pops up on the first visit of a session and says hello -->
+    <div id="welcome" class="welcome" hidden>
+      <div class="welcome-bubble" role="status" aria-live="polite">
+        <button type="button" data-welcome-close class="welcome-x" aria-label="Close welcome message">×</button>
+        <p class="text-[15px] font-bold leading-snug">Hi, I’m Shimil <span class="wave" aria-hidden="true">👋</span></p>
+        <p class="mt-1 text-[14px] leading-snug text-muted-foreground">Welcome to my portfolio! Need help growing your business online?</p>
+        <a href={`${page()}#contact`} data-welcome-close class="mt-3 inline-flex rounded-control bg-primary px-4 py-2 text-[13px] font-semibold text-primary-foreground no-underline">Let’s talk →</a>
+      </div>
+      <div class="welcome-face" aria-hidden="true"></div>
+    </div>
+
     <div id="theme-hint" role="status" class="pointer-events-none fixed right-5 bottom-[84px] z-50 max-w-[240px] translate-y-2 rounded-md bg-primary px-4 py-3 text-[14px] font-semibold leading-snug text-primary-foreground opacity-0 shadow-[0_14px_34px_-12px_rgba(0,0,0,.5)] transition-[opacity,translate] duration-500 md:right-8 md:bottom-[100px]">
       <span class="pointer-events-auto flex items-start gap-3">
         <span>New: dark mode 🌙<br /><span class="font-medium opacity-80">Tap this button to switch.</span></span>
@@ -209,6 +220,24 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
           fio.disconnect();
         }, { threshold: 0.15 });
         fio.observe(footer);
+      }
+      // Welcome buddy: shows once per visit (browser tab session), 1.2s after the page opens,
+      // says hello, and leaves by itself after 9 seconds or when closed.
+      const welcome = document.getElementById("welcome");
+      if (welcome && !sessionStorage.getItem("welcomed")) {
+        sessionStorage.setItem("welcomed", "1");
+        let timer = 0;
+        const hide = () => {
+          clearTimeout(timer);
+          welcome.classList.remove("show");
+          setTimeout(() => (welcome.hidden = true), 600);
+        };
+        welcome.querySelectorAll("[data-welcome-close]").forEach((el) => el.addEventListener("click", hide));
+        setTimeout(() => {
+          welcome.hidden = false;
+          requestAnimationFrame(() => requestAnimationFrame(() => welcome.classList.add("show")));
+          timer = window.setTimeout(hide, 9000);
+        }, 1200);
       }
       import "../scripts/motion";
     </script>

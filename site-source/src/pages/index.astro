@@ -19,6 +19,7 @@ const logos = [
   { src: page("logo-drshamitha.png"), alt: "Dr. Shamitha’s Ayurveda Sports Club", clear: true },
   { src: "https://sanitaronline.com/wp-content/uploads/2023/03/logo-1-1536x768.png", alt: "Sanitar Online", clear: true },
   { src: page("logo-flybay.png"), alt: "Flybay Tourism L.L.C", clear: true },
+  { src: "https://beinmynetwork.com/wp-content/uploads/2024/12/bein-logo.png", alt: "Bein My Network", clear: true, size: "h-[44px] w-[100px] object-cover object-left" },
 ];
 
 const stats = [
@@ -154,7 +155,7 @@ const personLd = JSON.stringify({
       <div class="logo-track">
         {[0, 1].map((copy) => logos.map((l) => { const Tile = l.href ? "a" : "div"; return (
           <Tile href={l.href} aria-hidden={copy ? "true" : undefined} tabindex={copy && l.href ? -1 : undefined} class="grid h-[72px] min-w-[140px] shrink-0 place-items-center rounded-md px-4 transition-colors hover:bg-secondary">
-            <img src={l.src} alt={copy ? "" : l.alt} class={`${l.crop ? "h-[34px] w-[160px] object-cover" : "max-h-11 max-w-[130px] object-contain"} ${l.clear ? "logo-clear" : "logo-ink"}`} style={l.ink} />
+            <img src={l.src} alt={copy ? "" : l.alt} class={`${l.size ?? (l.crop ? "h-[34px] w-[160px] object-cover" : "max-h-11 max-w-[130px] object-contain")} ${l.clear ? "logo-clear" : "logo-ink"}`} style={l.ink} />
           </Tile>
         ); }))}
       </div>

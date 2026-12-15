@@ -126,7 +126,7 @@ html.dark {
 /* Company logo strip: an endless left-scrolling row. The track holds the list twice, so moving it
    by half its width loops without a jump. Pauses on hover or keyboard focus. */
 .logo-marquee { overflow: hidden; background-color: var(--color-background); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.logo-track { display: flex; width: max-content; gap: 12px; padding-right: 12px; animation: logo-scroll 28s linear infinite; }
+.logo-track { background-color: var(--color-background); transition: background-color .3s; display: flex; width: max-content; gap: 12px; padding-right: 12px; animation: logo-scroll 28s linear infinite; }
 .logo-marquee:hover .logo-track, .logo-marquee:focus-within .logo-track { animation-play-state: paused; }
 @keyframes logo-scroll { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
